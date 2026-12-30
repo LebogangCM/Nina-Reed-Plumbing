@@ -1,0 +1,23 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import PageHeader from '../components/PageHeader.jsx';
+import { useBusiness } from '../App.jsx';
+import usePageMeta from '../lib/usePageMeta.js';
+
+export default function LegalPage({ type }) {
+  const privacy = type === 'privacy';
+  usePageMeta(privacy ? 'Privacy Policy | Nina Reed Supplies' : 'Terms & Conditions | Nina Reed Supplies', privacy ? 'Privacy information for enquiries submitted to Nina Reed Plumbing & Civils Supplies.' : 'Website terms and conditions for Nina Reed Plumbing & Civils Supplies.');
+  const { settings } = useBusiness();
+  return (
+    <>
+      <PageHeader eyebrow={privacy ? 'PRIVACY POLICY' : 'TERMS & CONDITIONS'} title={privacy ? <>Your information,<br /><em>handled carefully.</em></> : <>Website terms,<br /><em>made clear.</em></>}><p>Last updated: 30 December 2026. This page is a starting point for owner review, not a claim of legal compliance.</p></PageHeader>
+      <section className="section legal-section"><div className="container legal-layout"><article className="legal-copy">
+        {privacy ? <>
+          <h2>1. Information we collect</h2><p>When you submit an enquiry or quotation request, the website collects the name, company, phone number, email address, project notes and product requirements you choose to provide. The website does not request payment card details.</p><h2>2. How information is used</h2><p>Information is stored in the private enquiry register so an administrator can review and respond to the request. It is not intended to be publicly displayed. The business should only use it for enquiry handling and related legitimate business purposes.</p><h2>3. South African privacy context</h2><p>South Africa’s Protection of Personal Information Act (POPIA) is relevant where personal information is collected. This website does not claim verified legal compliance. The business owner should review its privacy practices, retention periods, security measures and any required notices with a qualified adviser.</p><h2>4. Storage and access</h2><p>Enquiries are kept in the application’s private data store and are accessible only through authenticated administrator APIs. Uploaded product images are separate from customer submissions. No customer enquiry data is included in public product or dashboard responses.</p><h2>5. Your choices</h2><p>You may choose not to submit a form and instead call {settings.phoneDisplay}. To request access, correction or deletion of a submitted enquiry, contact the business using the supplied contact details.</p><h2>6. Cookies and preferences</h2><p>The website stores your appearance preference in your browser. The administrator session uses an HTTP-only cookie. No advertising cookies or third-party analytics are included in this build.</p>
+        </> : <>
+          <h2>1. Website information</h2><p>This website provides information about {settings.businessName} and accepts product, contact and quotation enquiries. Initial catalogue entries are examples and are not confirmed inventory.</p><h2>2. Enquiries and quotations</h2><p>Submitting a form does not create a binding quotation, reserve stock or confirm a price. The business must review the request and provide any official quotation. Quantities and specifications supplied by a visitor should be checked before ordering.</p><h2>3. Listed hours and location</h2><p>Operating hours are reproduced from the supplied business listing and may differ. Please call before travelling. The map preview is approximate; use the directions link for navigation to the supplied address.</p><h2>4. Imagery</h2><p>Generated warehouse and product images are illustrative and are not representations of confirmed inventory or actual business premises. The supplied premises reference image requires owner confirmation before being presented as current.</p><h2>5. Business terms</h2><p>Delivery areas, payment terms, credit arrangements, warranties, refund policies and product guarantees have not been supplied and are not stated on this website. Any applicable terms must be confirmed by the business owner.</p><h2>6. Contact</h2><p>Questions about this page can be sent through the <Link to="/contact">contact page</Link> or by calling {settings.phoneDisplay}.</p>
+        </>}
+      </article><aside className="legal-sidebar"><strong>Owner review required</strong><p>This legal content identifies topics to review; it is not legal advice or a compliance certification.</p><Link className="text-link" to="/contact">Contact the business →</Link></aside></div></section>
+    </>
+  );
+}

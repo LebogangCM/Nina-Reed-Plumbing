@@ -1,0 +1,27 @@
+# Render Free Blueprint.
+# IMPORTANT: the application uses a JSON file for enquiries and uploaded images.
+# Render Free has an ephemeral filesystem, so those changes can be lost after
+# restarts, redeploys or spin-down. Use this for preview/testing, not real
+# production enquiries without a managed database or persistent storage.
+services:
+  - type: web
+    name: nina-reed-supplies
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: PUBLIC_SITE_URL
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATA_FILE
+        value: data/store.json
